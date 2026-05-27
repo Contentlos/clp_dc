@@ -143,10 +143,8 @@ local function buildData()
         uptime        = CLP.Presence._uptime or 0
     }
 
-    -- Status (kann selbst Platzhalter enthalten – jetzt auflösen)
-    data.status = buildStatusText(data)
-
-    -- Privacy-Anwendung
+    -- Privacy-Anwendung MUSS vor der Status-Auflösung passieren, damit
+    -- Platzhalter im Status-Text die maskierten Werte sehen.
     if CLP.Presence._privacy and Config.Privacy then
         if Config.Privacy.hideName   then data.name = Config.Privacy.nameLabel or 'Anonym' end
         if Config.Privacy.hideJob then
@@ -159,7 +157,13 @@ local function buildData()
             data.zone   = Config.Privacy.zoneLabel or 'Privat'
             data.street = Config.Privacy.zoneLabel or 'Privat'
         end
-        if Config.Privacy.hideStatus then data.status = '' end
+    end
+
+    -- Status (kann selbst Platzhalter enthalten – mit maskierten Daten auflösen)
+    data.status = buildStatusText(data)
+
+    if CLP.Presence._privacy and Config.Privacy and Config.Privacy.hideStatus then
+        data.status = ''
     end
 
     return data

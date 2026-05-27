@@ -16,7 +16,7 @@ Locales.de = {
     zone_detected           = 'Zone: %s',
 
     -- Commands
-    cmd_presence_status     = '^3[clp_richpresence]^0 Aktives Preset: ^2%s^0 | Status: ^2%s^0 | Zone: ^2%s^0',
+    cmd_presence_status     = '^3[clp_richpresence]^0 Aktives Preset: ^2%s^0 | Status: ^2%s^0 | Presence: ^2%s^0',
     cmd_preset_changed      = '^3[clp_richpresence]^0 Preset gewechselt zu: ^2%s^0',
     cmd_preset_invalid      = '^1[clp_richpresence]^0 Unbekanntes Preset: ^1%s^0',
     cmd_preset_forbidden    = '^1[clp_richpresence]^0 Du darfst dein Preset nicht selbst ändern.',
